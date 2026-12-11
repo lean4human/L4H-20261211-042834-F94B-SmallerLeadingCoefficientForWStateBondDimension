@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first required size is one. The endpoint of one half is excluded, and zero is an allowed additive constant.",
+      "clause": "uniform-leading-coefficient",
+      "conclusion": "A positive answer gives a uniform strict improvement over the leading coefficient of the upper bound in Theorem One.",
+      "definitions": "The coefficient is the slope of a linear upper bound and the additive constant absorbs bounded deviations from that slope.",
+      "dependencies": "Theorem One and the discussion after Definition Five identify the reference coefficient and establish representability at the finite initial sizes.",
+      "hypotheses": "The slope is strictly positive and strictly less than one half, the additive constant is nonnegative, and the size is at least one.",
+      "nonvacuity": "The paper's half-coefficient upper bound alone cannot witness a slope strictly below one half because the additive constant is fixed.",
+      "quantifiers": "One pair of real constants is chosen before the universal quantifier over positive integer sizes and therefore works uniformly.",
+      "scope_and_credit": "Problem Five on page seventeen asks this asymptotic question and explicitly identifies the coefficient comparison as its restatement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the weak dimension inequality is allowed. The least dimension exists at size one as well as at larger sizes.",
+      "clause": "least-dimension-witness",
+      "conclusion": "There is a representation within the prescribed linear bound at every positive size, which is equivalent to the same bound on the least dimension.",
+      "definitions": "Definition Five takes the least feasible dimension. A witness within the bound places the least dimension within the bound, and the least dimension itself is feasible.",
+      "dependencies": "Definition Five supplies the minimization and Theorem One supplies a feasible dimension, so well-ordering of the positive integers makes the minimum attainable.",
+      "hypotheses": "Feasible dimensions are positive integers and the comparison uses their exact real casts, with no rounding of the right-hand side.",
+      "nonvacuity": "The target requires an actual representation within the size bound for each size, in addition to the existence of representations at some dimension.",
+      "quantifiers": "For each positive size, a positive dimension and a matrix pair at that very dimension are chosen after the two uniform constants.",
+      "scope_and_credit": "The bound is the question of Klimov, Sengupta and Biamonte. The existential witness is the formal expression of their minimum-dimension inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A dimension of one is permitted and a dimension of zero is excluded. Size one uses the same two-letter matrix convention.",
+      "clause": "site-independent-matrices",
+      "conclusion": "The pair that meets the bound must work simultaneously for all sites and all words at the given size.",
+      "definitions": "A function on the two indices selects two square complex matrices of the same dimension, one matrix for each physical basis letter.",
+      "dependencies": "Definition Two and Equation Five specify complex square matrices with a site-independent pair and periodic trace convention.",
+      "hypotheses": "The common bond dimension is positive. Translation invariance requires the selected pair to be identical at every site of the word.",
+      "nonvacuity": "The finite type has both letters, and the witness must provide entries in square matrices that yield the normalized traces.",
+      "quantifiers": "For each positive size the dimension and the matrix pair may vary, and that pair is fixed before any binary word is quantified.",
+      "scope_and_credit": "The two-matrix definition with periodic boundaries is taken from the paper's Definition Two and specialized to the normalized state by Definition Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive size condition excludes the empty product. The two single-letter words at size one impose two separate trace equations.",
+      "clause": "ordered-trace",
+      "conclusion": "Taking the trace of that ordered product yields the normalized coefficient for the word in the computational basis.",
+      "definitions": "The finite list enumerates the sites in increasing index order, and the product is the matrix product in that word order. Trace closes the periodic boundary.",
+      "dependencies": "Definition Two and Equation Five give the ordered trace construction. Definition Four gives its specialization to the normalized state.",
+      "hypotheses": "The same previously chosen pair supplies the factor for every position. The index shift from the paper's one-based words preserves their order.",
+      "nonvacuity": "The quantified set contains every binary word, including the all-zero word and words with exactly one occurrence of the second letter.",
+      "quantifiers": "Every function from the ordered set of size-many sites to the two-letter alphabet must satisfy the trace equation for the chosen pair.",
+      "scope_and_credit": "The trace encoding represents the authors' convention for translation invariance and periodic boundaries throughout their second section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the normalized coefficient is one. At larger sizes the zero case includes both weight zero and every weight of at least two.",
+      "clause": "normalized-coefficients",
+      "conclusion": "Weight-one words have the reciprocal square root of the size as their trace. Every other word has trace zero.",
+      "definitions": "The natural value of each binary letter is zero or one. Summing these values counts the letters equal to one, and the reciprocal square root is cast from the reals to the complex field.",
+      "dependencies": "Definition Three and Equation Seven specify the normalized state, and Definition Four and Equation Eight give its two trace cases.",
+      "hypotheses": "The size is positive, so its real square root is positive and the normalized weight-one coefficient is well defined and nonzero.",
+      "nonvacuity": "Every positive size has weight-one words, so an all-zero choice of trace coefficients cannot satisfy the target.",
+      "quantifiers": "The weight test and the two trace cases apply to each word formed using the fixed matrix pair at each positive size.",
+      "scope_and_credit": "The normalization follows the authors' definition of the W-state. Their Proposition One and Remark One explain how the baseline construction preserves the dimension under normalization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c765baa2801880d54b4d3b95dc041053db20a65406ae73d3e63f266d5876be98",
+  "repository": "lean4human/L4H-20261211-042834-F94B-SmallerLeadingCoefficientForWStateBondDimension",
+  "reviewer_operation": "site-review-_RFuvyKrgnNiXsTYpeBhpX9Hk-qXXwPi2VxRHlUoviI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean capture every part of the Problem Five coefficient comparison, including uniform real constants, the positive size domain, a feasible positive dimension and one site-independent pair of complex matrices at each size, and the two normalized trace cases for every word in its order. Definition Five makes the feasible-witness bound equivalent to the bound on the least dimension. Theorem One and the normalization discussion guarantee feasibility at every positive size, so enlarging the intercept covers any finite initial segment. The question in the original paper is represented in its affirmative direction.",
+  "source_digest": "72e17da36c791867fa3fd164dcc37dd893d12404393640f03de9e6b65870c67d",
+  "target_id": "proposition"
+}
