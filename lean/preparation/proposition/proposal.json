@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist real constants $c$ and $C$, with $0<c<\\tfrac12$ and $C\\ge 0$, such that the following inequality holds for every integer $n\\ge1$?\n$$\nd(n)\\le cn+C\n$$",
+      "id": "uniform-leading-coefficient",
+      "lean_fragment": "  ∃ (c C : ℝ), 0 < c ∧ c < (1 : ℝ) / 2 ∧ 0 ≤ C ∧\n    ∀ (n : ℕ), 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist real constants $c$ and $C$, with $0<c<\\tfrac12$ and $C\\ge 0$, such that the following inequality holds for every integer $n\\ge1$?\n$$\nd(n)\\le cn+C\n$$\nHere $d(n)$ is the minimum bond dimension of a translation-invariant matrix product state representation of the normalized $W$-state on $n$ qubits with periodic boundary conditions. Theorem One gives $d(n)\\le \\lfloor n/2\\rfloor+1$.",
+      "id": "least-dimension-witness",
+      "lean_fragment": "      ∃ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ),\n        1 ≤ d ∧ (d : ℝ) ≤ c * (n : ℝ) + C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge1$, a representation of positive integer bond dimension $d$ consists of two matrices $A_0,A_1\\in\\mathbb C^{d\\times d}$, with the same pair used at every site.",
+      "id": "site-independent-matrices",
+      "lean_fragment": "      ∃ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ),\n        1 ≤ d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every word $w=(w_1,\\ldots,w_n)\\in\\{0,1\\}^n$, their ordered product satisfies\n$$\n\\operatorname{Tr}(A_{w_1}\\cdots A_{w_n})=\n\\begin{cases}\n1/\\sqrt n, & \\sum_{j=1}^{n} w_j=1,\\\\\n0, & \\sum_{j=1}^{n} w_j\\ne1 .\n\\end{cases}\n$$",
+      "id": "ordered-trace",
+      "lean_fragment": "          ∀ w : Fin n → Fin 2,\n            Matrix.trace (List.ofFn (fun i : Fin n => A (w i))).prod =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Tr}(A_{w_1}\\cdots A_{w_n})=\n\\begin{cases}\n1/\\sqrt n, & \\sum_{j=1}^{n} w_j=1,\\\\\n0, & \\sum_{j=1}^{n} w_j\\ne1 .\n\\end{cases}\n$$",
+      "id": "normalized-coefficients",
+      "lean_fragment": "              if Finset.univ.sum (fun i : Fin n => (w i).val) = 1 then\n                ((1 / Real.sqrt (n : ℝ) : ℝ) : ℂ)\n              else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-626729ac54df5574e5a56fe3bbbd4511da13127d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the bound by requiring a dimension and a single pair of square complex matrices for each size. It states the ordered trace condition for every binary word and preserves the normalization of the weight-one coefficients.",
+      "credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte asked this in Problem Five of the August 2023 preprint. Their Theorem One supplies the reference upper bound, and their second section supplies the definitions and normalization.",
+      "motivation": "The authors constructed a periodic, translation-invariant matrix product representation of the normalized W-state with a linear bound whose leading coefficient is one half. Problem Five asks whether a single strictly smaller coefficient can work at every positive size with a fixed additive allowance.",
+      "statement": "Do there exist real constants $c$ and $C$, with $0<c<\\tfrac12$ and $C\\ge 0$, such that the following inequality holds for every integer $n\\ge1$?\n$$\nd(n)\\le cn+C\n$$\nHere $d(n)$ is the minimum bond dimension of a translation-invariant matrix product state representation of the normalized $W$-state on $n$ qubits with periodic boundary conditions. Theorem One gives $d(n)\\le \\lfloor n/2\\rfloor+1$.",
+      "title": "Can the W-state bond dimension have a smaller leading coefficient?"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求对每个规模选取一个维数和同一对复方阵，并要求每个二进制词的有序矩阵乘积之迹等于其归一化系数。两个实常数对所有规模统一适用。",
+      "credit": "Petr Klimov、Richik Sengupta 和 Jacob Biamonte 在二〇二三年八月预印本的问题五中提出本题。其定理一给出基准上界，第二节给出表示、归一化及最小键维数的定义。",
+      "motivation": "原作者为归一化 W 态构造了周期边界条件下的平移不变矩阵乘积态表示，所得线性上界的首项系数为二分之一。问题五询问能否用严格更小的统一系数和固定的加性常数覆盖所有正整数规模。",
+      "statement": "是否存在实常数 $c$ 和 $C$，满足 $0<c<\\tfrac12$ 和 $C\\ge 0$，使得下式对每个整数 $n\\ge1$ 成立？\n$$\nd(n)\\le cn+C\n$$\n这里 $d(n)$ 是归一化 $n$ 比特 $W$ 态在周期边界条件下的平移不变矩阵乘积态表示的最小键维数。论文的定理一给出 $d(n)\\le \\lfloor n/2\\rfloor+1$。",
+      "title": "W 态键维数线性上界的首项系数能否降低"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042834-F94B-SmallerLeadingCoefficientForWStateBondDimension",
+  "review_scope": {
+    "boundary_cases": "Size one and dimension one are allowed. The word of weight zero requires zero trace and the word of weight one requires unit trace at size one. The coefficient is strictly below one half.",
+    "correspondence": {
+      "conclusion": "The positive proposition asks for a slope strictly between zero and one half and a nonnegative intercept bounding the dimension of a valid representation at each positive size.",
+      "correspondence": "The paper's minimum meets the bound exactly when a feasible dimension meets it. A bound for all sufficiently large sizes extends to the finitely many smaller sizes by increasing the intercept.",
+      "definitions": "Definitions Two through Five on pages four and five give site-independent complex square matrices, the ordered periodic trace, the normalized W-state, and the minimum feasible bond dimension.",
+      "hypotheses": "The size and bond dimension are positive integers. For each size a common pair of matrices is fixed across sites, and the same two real constants apply to every size.",
+      "reviewer": "site-review-_RFuvyKrgnNiXsTYpeBhpX9Hk-qXXwPi2VxRHlUoviI",
+      "scope": "Problem Five is the authors' separately numbered asymptotic question. Their two sentences express one question, and the pointwise equality and the specific size-six question both appear under Problem Four.",
+      "source_statement": "Section Four on page seventeen phrases Problem Five as asymptotic optimality of Theorem One and immediately restates it as the question of improving the one-half leading coefficient."
+    },
+    "dependencies": "The target uses the real square root, finite words and complex matrix operations supplied by Mathlib. The source comparison relies on Definitions Two through Five and Theorem One.",
+    "domains": "Sizes and dimensions are positive natural numbers, slopes and intercepts are real, the pair consists of complex square matrices, and the words are indexed by all binary assignments to the sites.",
+    "nonvacuity": "Theorem One supplies feasible normalized representations. At every size the target requires a feasible dimension within one uniform upper bound with a strictly smaller leading coefficient.",
+    "preparer": "site-publication-626729ac54df5574e5a56fe3bbbd4511da13127d",
+    "reviewer": "site-review-_RFuvyKrgnNiXsTYpeBhpX9Hk-qXXwPi2VxRHlUoviI",
+    "source_sha256": "72e17da36c791867fa3fd164dcc37dd893d12404393640f03de9e6b65870c67d",
+    "target_digest": "08b4f39f0e65e5a53e4b8478dcd5e303963f008326b49e3868bc2bba8999f0f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Klimov",
+      "Richik Sengupta",
+      "Jacob Biamonte"
+    ],
+    "locator": "Section Four, page Seventeen, Problem Five, the question about the constant factor. Section Two, pages Four and Five, Definitions Two through Five, Equations Five, Seven and Eight, and the discussion after Definition Five.",
+    "path": "README.md",
+    "prior_credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte posed the constant-factor question in Problem Five. Their Theorem One constructs representations with leading coefficient one half.",
+    "revision": "626729ac54df5574e5a56fe3bbbd4511da13127d",
+    "sha256": "72e17da36c791867fa3fd164dcc37dd893d12404393640f03de9e6b65870c67d"
+  },
+  "source_digest": "72e17da36c791867fa3fd164dcc37dd893d12404393640f03de9e6b65870c67d",
+  "sources": {
+    "README.md": {
+      "sha256": "72e17da36c791867fa3fd164dcc37dd893d12404393640f03de9e6b65870c67d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (c C : ℝ), 0 < c ∧ c < (1 : ℝ) / 2 ∧ 0 ≤ C ∧\n    ∀ (n : ℕ), 1 ≤ n →\n      ∃ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ),\n        1 ≤ d ∧ (d : ℝ) ≤ c * (n : ℝ) + C ∧\n          ∀ w : Fin n → Fin 2,\n            Matrix.trace (List.ofFn (fun i : Fin n => A (w i))).prod =\n              if Finset.univ.sum (fun i : Fin n => (w i).val) = 1 then\n                ((1 / Real.sqrt (n : ℝ) : ℝ) : ℂ)\n              else 0\n",
+    "state": "preparing",
+    "target_digest": "08b4f39f0e65e5a53e4b8478dcd5e303963f008326b49e3868bc2bba8999f0f5"
+  },
+  "target_id": "proposition"
+}
