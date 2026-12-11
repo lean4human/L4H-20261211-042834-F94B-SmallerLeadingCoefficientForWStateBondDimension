@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042834-F94B-SmallerLeadingCoefficientForWStateBondDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist real constants $c$ and $C$, with $0<c<\\tfrac12$ and $C\\ge 0$, such that the following inequality holds for every integer $n\\ge1$?\n$$\nd(n)\\le cn+C\n$$\nHere $d(n)$ is the minimum bond dimension of a translation-invariant matrix product state representation of the normalized $W$-state on $n$ qubits with periodic boundary conditions. Theorem One gives $d(n)\\le \\lfloor n/2\\rfloor+1$.",
+          "title": "Can the W-state bond dimension have a smaller leading coefficient?",
+          "value": "Determines whether the leading coefficient in a uniform linear upper bound for the W-state bond dimension can be strictly smaller than one half."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c$ 和 $C$，满足 $0<c<\\tfrac12$ 和 $C\\ge 0$，使得下式对每个整数 $n\\ge1$ 成立？\n$$\nd(n)\\le cn+C\n$$\n这里 $d(n)$ 是归一化 $n$ 比特 $W$ 态在周期边界条件下的平移不变矩阵乘积态表示的最小键维数。论文的定理一给出 $d(n)\\le \\lfloor n/2\\rfloor+1$。",
+          "title": "W 态键维数线性上界的首项系数能否降低",
+          "value": "确定归一化 W 态的最小键维数是否有首项系数严格小于二分之一的统一线性上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Klimov",
+          "Richik Sengupta",
+          "Jacob Biamonte"
+        ],
+        "locator": "Section Four, page Seventeen, Problem Five, the question about the constant factor. Section Two, pages Four and Five, Definitions Two through Five, Equations Five, Seven and Eight, and the discussion after Definition Five.",
+        "path": "README.md",
+        "prior_credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte posed the constant-factor question in Problem Five. Their Theorem One constructs representations with leading coefficient one half.",
+        "revision": "626729ac54df5574e5a56fe3bbbd4511da13127d",
+        "sha256": "72e17da36c791867fa3fd164dcc37dd893d12404393640f03de9e6b65870c67d"
+      },
+      "state": "preparing",
+      "target_digest": "08b4f39f0e65e5a53e4b8478dcd5e303963f008326b49e3868bc2bba8999f0f5"
+    }
+  }
 }
